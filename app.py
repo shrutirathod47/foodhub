@@ -3,9 +3,15 @@ import mysql.connector
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 import os
+from dotenv import load_dotenv
+
+load_dotenv(r"D:\foodhub\.env")
 
 app = Flask(__name__)
-app.secret_key = "foodhub_secret_123"
+app.secret_key = os.getenv("SECRET_KEY")
+
+print("SECRET KEY LOADED:", bool(app.secret_key))
+print("ENV FILE:", os.path.exists(r"D:\foodhub\.env"))
 
 # Image Upload Settings
 UPLOAD_FOLDER = "static/uploads"
