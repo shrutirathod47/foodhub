@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile - FoodHub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="welcome-box">
+        <h1>👤 My Profile</h1>
+
+        <h2>Welcome, {{ name }}!</h2>
+
+        <div class="order-summary">
+            <h3>Account Details</h3>
+
+            <p>Name: {{ name }}</p>
+            <p>Email: {{ email }}</p>
+        </div>
+
+        <br>
+
+        <a href="/" class="order-btn">Back to Home 🍔</a>
+        <a href="/edit_profile" class="order-btn">✏️ Edit Profile</a>
+        <a href="/my_orders" class="order-btn">My Orders 📦</a>
+    </div>
+
+</body>
+</html>

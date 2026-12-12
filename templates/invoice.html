@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FoodHub - Invoice</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+            padding: 20px;
+            color: #333;
+        }
+
+        .invoice {
+            max-width: 700px;
+            margin: 20px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #ff6b35;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #ff6b35;
+            font-size: 35px;
+            margin: 0;
+        }
+
+        .header p {
+            color: #777;
+        }
+
+        .invoice-title {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .invoice-title h2 {
+            color: #333;
+        }
+
+        .info {
+            background: #fff7f2;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            line-height: 1.9;
+        }
+
+        .info h3 {
+            color: #ff6b35;
+            margin-top: 0;
+        }
+
+        .food-box {
+            padding: 18px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            line-height: 2;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-top: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+
+        .print-btn {
+            display: block;
+            margin: 25px auto 0;
+            padding: 12px 25px;
+            background: #ff6b35;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .invoice {
+                box-shadow: none;
+                margin: 0 auto;
+                padding: 15px;
+            }
+
+            .print-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="invoice">
+
+    <div class="header">
+        <h1>FoodHub 🍔</h1>
+        <p>Delicious Food, Delivered Fast!</p>
+    </div>
+
+    <div class="invoice-title">
+        <h2>🧾 ORDER INVOICE</h2>
+        <p>Thank you for ordering with FoodHub!</p>
+    </div>
+
+    <div class="info">
+        <h3>Invoice Information</h3>
+        <b>Invoice Number:</b> #{{ order[0] }}<br>
+        <b>Order Date:</b> {{ order[5] }}<br>
+        <b>Order Status:</b> {{ order[6] }}
+    </div>
+
+    <div class="info">
+        <h3>Customer Information</h3>
+        <b>Customer Name:</b> {{ order[1] }}<br>
+        <b>Email:</b> {{ order[2] }}
+    </div>
+
+    <div class="food-box">
+        <h3>🍕 Order Details</h3>
+        <b>Food Items:</b><br>
+        {{ order[3] }}
+
+        <p><b>Payment Method:</b> {{ order[7] }}</p>
+        <p><b>Payment Status:</b> {{ order[8] }}</p>
+    </div>
+
+    <div class="total">
+        Total Amount: ₹{{ order[4] }}
+    </div>
+
+    <div class="footer">
+        <h3>Thank You! ❤️</h3>
+        <p>We hope you enjoy your food.</p>
+        <p>FoodHub - Your Favourite Food Destination</p>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">
+        🖨️ Print Invoice
+    </button>
+
+</div>
+
+</body>
+</html>

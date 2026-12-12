@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Food - FoodHub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+    <h1>🍔 Add New Food</h1>
+
+    <form action="/add_food" method="POST" enctype="multipart/form-data">
+
+        <label>Food Name:</label>
+        <input type="text" name="food_name" required>
+        <br><br>
+
+        <label>Price:</label>
+        <input type="number" name="price" required>
+        <br><br>
+
+        <label>Category:</label>
+        <select name="category" required>
+            <option value="Pizza">Pizza</option>
+            <option value="Burger">Burger</option>
+            <option value="Sandwich">Sandwich</option>
+            <option value="Pasta">Pasta</option>
+        </select>
+        <br><br>
+
+        <label>Description:</label>
+        <textarea name="description"></textarea>
+        <br><br>
+
+        <label>Choose Food Image:</label>
+        <input type="file" name="image" accept=".jpg,.jpeg,.png,.gif">
+        <br><br>
+
+        <button type="submit">Add Food</button>
+
+    </form>
+
+</body>
+</html>

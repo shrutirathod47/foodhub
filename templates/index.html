@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FoodHub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CSS file connect -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <h2 class="logo">FoodHub 🍔</h2>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li>🛒 Cart (<span id="cart-count">0</span>)</li>
+            <li><a href="/profile">My Profile 👤</a></li>
+            <li><a href="{{ url_for('my_orders') }}">My Orders 📦</a></li>
+        </ul>
+
+        <a href="/login" class="login-btn">Login</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <h1>Delicious Food, Delivered Fast!</h1>
+        <p>Enjoy your favorite meals from FoodHub.</p>
+        <button class="hero-btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+    Order Now
+</button>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <h2>Popular Foods</h2>
+
+        <div class="search-box">
+            <input type="text" id="search-food" placeholder="Search your favorite food...">
+        </div>
+
+        <div class="category-filter">
+            <button class="category-btn active" data-category="all">All Foods</button>
+            <button class="category-btn" data-category="pizza">Pizza</button>
+            <button class="category-btn" data-category="burger">Burger</button>
+            <button class="category-btn" data-category="sandwich">Sandwich</button>
+            <button class="category-btn" data-category="pasta">Pasta</button>
+            <button class="category-btn" data-category="paratha">paratha</button>
+        </div>
+
+        <div class="food-container">
+
+    {% for food in foods %}
+
+    <div class="food-card" data-category="{{ food[3]|lower }}">
+
+        
+<div class="food-image">
+
+    {% if food[5] %}
+        <img src="{{ url_for('static', filename='uploads/' + food[5]) }}" alt="{{ food[1] }}">
+
+    {% elif food[3]|lower == 'pizza' %}
+        <img src="{{ url_for('static', filename='image/pizza.jpg') }}" alt="Pizza">
+
+    {% elif food[3]|lower == 'burger' %}
+        <img src="{{ url_for('static', filename='image/bu.jpg') }}" alt="Burger">
+
+    {% elif food[3]|lower == 'sandwich' %}
+        <img src="{{ url_for('static', filename='image/sandwich.jpg') }}" alt="Sandwich">
+
+    {% else %}
+        <span>🍽️</span>
+    {% endif %}
+
+</div>
+
+
+        <h3>{{ food[1] }}</h3>
+        <p>{{ food[4] }}</p>
+
+<h4>₹{{ food[2] }}</h4>
+
+<!-- Average Rating -->
+<p class="food-rating">
+    ⭐ {{ food[6] }} / 5
+    ({{ food[7] }} Reviews)
+</p>
+
+<!-- Rating Form -->
+<form action="/rate_food" method="POST">
+    <input type="hidden" name="food_id" value="{{ food[0] }}">
+
+    <label>Rate this Food:</label>
+
+    <select name="rating" required>
+        <option value="5">⭐⭐⭐⭐⭐</option>
+        <option value="4">⭐⭐⭐⭐</option>
+        <option value="3">⭐⭐⭐</option>
+        <option value="2">⭐⭐</option>
+        <option value="1">⭐</option>
+    </select>
+
+    <button type="submit">Submit Rating</button>
+</form>
+
+<!-- Add To Cart -->
+<button class="order-btn"
+        data-name="{{ food[1] }}"
+        data-price="{{ food[2] }}">
+    Add To Cart
+</button>
+
+<!-- Review Form -->
+<form action="/add_review" method="POST">
+    <input type="hidden" name="food_id" value="{{ food[0] }}">
+
+    <textarea
+        name="review"
+        placeholder="Write your food review..."
+        required></textarea>
+
+    <button type="submit">Submit Review</button>
+</form>
+
+<!-- Customer Reviews -->
+<div class="food-reviews">
+    <h4>Customer Reviews 💬</h4>
+
+    {% for item in reviews %}
+        {% if item[0] == food[0] %}
+            <div class="review-box">
+
+    <p>{{ item[2] }}</p>
+    <small>By: {{ item[1] }}</small>
+
+    {% if session.get('user_email') == item[1] %}
+
+    <form action="{{ url_for('edit_review', review_id=item[0]) }}" method="POST">
+        <textarea name="review" required>{{ item[2] }}</textarea>
+        <button type="submit">Edit Review ✏️</button>
+    </form>
+
+    <form action="{{ url_for('delete_review', review_id=item[0]) }}" method="POST"
+          onsubmit="return confirm('Are you sure you want to delete this review?');">
+        <button type="submit">Delete Review 🗑️</button>
+    </form>
+
+    {% endif %}
+
+</div>
+        {% endif %}
+    {% endfor %}
+</div>
+
+
+        </div>
+
+   {% endfor %}
+
+
+
+
+
+</div>
+</section>
+
+
+
+    <!-- Cart Section -->
+<section class="cart">
+    <h2>My Cart 🛒</h2>
+
+    <div id="cart-items">
+        <p>Your cart is empty.</p>
+    </div>
+
+    <h3>Total: ₹<span id="cart-total">0</span></h3>
+
+    <button onclick="placeOrder()" class="order-btn">
+        Place Order
+    </button>
+
+    <form action="/place_order" method="POST" id="order-form">
+
+<label for="payment-method">💳 Select Payment Method:</label>
+
+<select name="payment_method" id="payment-method" required>
+    <option value="COD">Cash on Delivery</option>
+    <option value="UPI Demo">UPI Demo (Google Pay / PhonePe / Paytm)</option>
+</select>
+
+
+    <input type="hidden" name="customer_name" id="customer-name">
+
+    <input type="hidden" name="food_items" id="food-items">
+
+    <input type="hidden" name="total_amount" id="total-amount">
+
+    <input type="hidden" name="customer_email" id="customer-email">
+
+</form>
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+
+    <h2>About FoodHub</h2>
+
+    <p>
+        Welcome to FoodHub! We serve fresh, delicious and quality food.
+        Our goal is to provide tasty meals at affordable prices
+        with fast delivery and great service.
+    </p>
+
+</section>
+
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+
+    <h2>Contact Us</h2>
+    <p>Have a question? Contact us anytime!</p>
+
+    <form action="/contact" method="POST">
+
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <textarea name="message" placeholder="Write your message" required></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+
+</section>
+
+<!-- Footer Section -->
+<footer class="footer">
+
+    <h2>FoodHub 🍔</h2>
+
+    <p>Delicious food, happy mood!</p>
+
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <p class="copyright">
+        &copy; 2026 FoodHub. All Rights Reserved.
+    </p>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FoodHub Register</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+
+    <div class="login-container">
+
+        <h1>FoodHub 🍔</h1>
+        <h2>Create Account</h2>
+        <p>Register to order your favorite food.</p>
+
+        <form method="post" action="/register">
+            <input type="text"  name ="name" placeholder="Enter Your Name" required>
+
+            <input type="email"  name="email" placeholder="Enter Email" required>
+
+            <input type="password"  id="password" name="password" placeholder="Enter Password" required>
+
+            <input type="password" id="confirm_password" placeholder="Confirm Password" required>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p class="register-text">
+            Already have an account? <a href="/login">Login</a>
+        </p>
+
+        <a class="home-link" href="/">← Back to Home</a>
+
+    </div>
+
+
+    <script>
+
+document.querySelector("form").addEventListener("submit", function(event) {
+
+    let password = document.getElementById("password").value;
+    let confirm_password = document.getElementById("confirm_password").value;
+
+    if (password !== confirm_password) {
+        alert("Password does not match!");
+        event.preventDefault();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

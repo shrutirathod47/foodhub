@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders - FoodHub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="welcome-box">
+        <h1>📦 My Orders</h1>
+
+        <h2>Hello, {{ name }}!</h2>
+
+        {% if orders %}
+            {% for order in orders %}
+                <div class="order-card">
+                    <h3>Order #{{ order[0] }}</h3>
+                    <p>Food: {{ order[2] }}</p>
+                    <p>Total: ₹{{ order[3] }}</p>
+                    <p>Date: {{ order[4] }}</p>
+                    <p>Status: {{ order[5] }}</p>
+
+                    <a href="/invoice/{{ order[0] }}"
+   target="_blank"
+   class="invoice-btn">
+    🧾 View Invoice
+</a>
+
+
+<!-- Order Tracking Progress -->
+
+{% set tracking_steps = ['Pending', 'Confirmed', 'Preparing', 'Out for Delivery', 'Delivered'] %}
+
+{% if order[5] != 'Cancelled' %}
+
+<div class="order-tracking">
+
+    <h3>🚚 Order Tracking</h3>
+
+    {% for step in tracking_steps %}
+
+<div class="tracking-step {% if tracking_steps.index(order[5]) >= loop.index0 %}completed{% endif %}">
+            {% if tracking_steps.index(order[5]) >= loop.index0 %}
+                <span class="tracking-done">✅</span>
+            {% else %}
+                <span class="tracking-pending">⚪</span>
+            {% endif %}
+
+            <span>{{ step }}</span>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<p>❌ This order has been cancelled.</p>
+
+{% endif %}
+
+                    <p>Payment Method: {{ order[6] }}</p>
+                    <p>Payment Status: {{ order[7] }}</p>
+
+{% if order[5] == 'Pending' %}
+    <p>Order is waiting for confirmation.</p>
+{% endif %}
+{% if order[5] == 'Pending' %}
+    <form action="/cancel_order/{{ order[0] }}" method="POST">
+        <button type="submit">Cancel Order</button>
+    </form>
+{% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>You have not placed any orders yet.</p>
+        {% endif %}
+
+
+        <br>
+       
+        <a href="/" class="order-btn">Back to Home 🍔</a>
+    </div>
+
+</body>
+</html>

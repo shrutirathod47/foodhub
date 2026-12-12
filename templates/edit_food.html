@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Food - FoodHub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+    <h1>✏️ Edit Food</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Food Name:</label>
+        <input type="text" name="food_name"
+               value="{{ food[1] }}" required>
+        <br><br>
+
+        <label>Price:</label>
+        <input type="number" name="price"
+               value="{{ food[2] }}" required>
+        <br><br>
+
+        <label>Category:</label>
+        <input type="text" name="category"
+               value="{{ food[3] }}" required>
+        <br><br>
+
+        <label>Description:</label>
+        <textarea name="description">{{ food[4] }}</textarea>
+        <br><br>
+
+        <h3>Current Food Image:</h3>
+
+        {% if food[5] %}
+            <img src="{{ url_for('static', filename='uploads/' + food[5]) }}"
+                 width="150" alt="Food Image">
+        {% else %}
+            <p>No Image Available</p>
+        {% endif %}
+
+        <br><br>
+
+        <label>Choose New Image:</label>
+        <input type="file" name="image"
+               accept=".jpg,.jpeg,.png,.gif">
+
+        <br><br>
+
+        <button type="submit">Update Food</button>
+
+    </form>
+
+    <br>
+    <a href="/manage_food">Back to Manage Foods</a>
+
+</body>
+</html>

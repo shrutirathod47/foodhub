@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Successful - FoodHub</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="welcome-box">
+
+        <h1>🎉 Order Successful!</h1>
+
+        <h2>Thank You for Ordering ❤️</h2>
+
+        <p>Your delicious food is being prepared.</p>
+        <div class="order-summary">
+
+    <h3>📋 Order Summary</h3>
+
+    <p>Order ID: #{{ order_id }}</p>
+
+<p>Order Date: {{ order_date }}</p>
+
+    <p>Customer Name: {{ name }}</p>
+
+    <p>Ordered Items: {{ food_items }}</p>
+
+    <h2>Total Amount: ₹{{ total_amount }}</h2>
+
+    <p><b>Payment Method:</b> {{ payment_method }}</p>
+
+<p><b>Payment Status:</b> {{ payment_status }}</p>
+
+</div>
+
+        <p>We appreciate your order from FoodHub!</p>
+
+        <a href="/" class="order-btn">Back to Home 🍔</a>
+
+    </div>
+
+</body>
+</html>

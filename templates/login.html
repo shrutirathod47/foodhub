@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FoodHub Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+
+    <div class="login-container">
+
+        <h1>FoodHub 🍔</h1>
+        <h2>Welcome Back!</h2>
+        <p>Login to order your favorite food.</p>
+
+        <form method="post" action="/login">
+            <input type="email"  name="email" placeholder="Enter Email" required>
+
+            <input type="password"  name="password" placeholder="Enter Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="register-text">
+    Don't have an account? <a href="/register">Register</a>
+        </p>
+
+        <a class="home-link" href="/">← Back to Home</a>
+
+    </div>
+
+</body>
+</html>

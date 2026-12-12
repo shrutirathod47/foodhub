@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Demo Payment Success - FoodHub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="payment-success-container">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Demo Payment Successful!</h1>
+
+        <p>Your demo payment has been completed successfully.</p>
+
+        <h3>Payment Details</h3>
+
+        <p>Payment Method: UPI Demo</p>
+        <p>Payment Status: Paid (Demo)</p>
+
+        <p class="demo-note">
+            This is only a demo payment. No real money has been transferred.
+        </p>
+
+        <a href="/" class="order-btn">Back to Home</a>
+
+        <a href="/my_orders" class="order-btn">My Orders</a>
+
+    </div>
+
+</body>
+</html>
